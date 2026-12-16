@@ -1,0 +1,888 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d20">
+<title>Тайна Ұлмиры ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap');
+
+:root{
+ --bg:#080d20;
+ --panel:#151f3b;
+ --silver:#dce5f5;
+ --lavender:#b9a9e9;
+ --muted:#929dbb;
+ --line:#ffffff24;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+ background:var(--bg);
+ color:var(--silver);
+ font-family:Manrope,sans-serif;
+ min-height:100vh;
+ overflow-x:hidden;
+}
+
+button{font-family:inherit;cursor:pointer}
+
+#stars{
+ position:fixed;
+ inset:0;
+ width:100%;
+ height:100%;
+ pointer-events:none;
+ z-index:0;
+}
+
+.glow{
+ position:fixed;
+ width:350px;
+ height:350px;
+ border-radius:50%;
+ background:#8e78d51b;
+ filter:blur(90px);
+ pointer-events:none;
+}
+
+.glow.one{top:-100px;left:-100px}
+.glow.two{bottom:-120px;right:-100px;background:#5579bd20}
+
+main{position:relative;z-index:1}
+
+.screen{
+ display:none;
+ min-height:100vh;
+ padding:35px 20px;
+ align-items:center;
+ justify-content:center;
+ flex-direction:column;
+ text-align:center;
+ animation:appear .6s ease;
+}
+
+.screen.active{display:flex}
+
+@keyframes appear{
+ from{opacity:0;transform:translateY(15px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+.eyebrow{
+ font-size:10px;
+ letter-spacing:4px;
+ color:var(--lavender);
+ text-transform:uppercase;
+ margin-bottom:25px;
+}
+
+h1,h2{
+ font-family:"Cormorant Garamond",serif;
+ font-weight:400;
+}
+
+h1{
+ font-size:clamp(65px,13vw,110px);
+ line-height:.95;
+ color:white;
+}
+
+h2{
+ font-size:clamp(40px,8vw,62px);
+ line-height:1.05;
+ color:white;
+}
+
+.subtitle{
+ color:var(--muted);
+ font-size:13px;
+ line-height:2;
+ max-width:410px;
+ margin:24px auto;
+}
+
+.line{
+ width:65px;
+ height:1px;
+ background:linear-gradient(90deg,transparent,var(--lavender),transparent);
+ margin:25px auto;
+}
+
+.moon{
+ font-size:65px;
+ margin-bottom:20px;
+ animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+ 50%{transform:translateY(-10px)}
+}
+
+.card{
+ width:min(100%,520px);
+ padding:clamp(25px,6vw,48px);
+ background:linear-gradient(145deg,#182343f2,#10182ff2);
+ border:1px solid var(--line);
+ box-shadow:0 20px 80px #0005;
+ backdrop-filter:blur(15px);
+}
+
+.btn{
+ display:inline-block;
+ padding:16px 27px;
+ background:linear-gradient(120deg,#b9a9e9,#8299cf);
+ color:#10142b;
+ border:none;
+ font-size:10px;
+ font-weight:700;
+ letter-spacing:2px;
+ text-transform:uppercase;
+ margin-top:15px;
+ transition:.3s;
+}
+
+.btn:hover{
+ transform:translateY(-3px);
+ box-shadow:0 8px 30px #9e8ad955;
+}
+
+.btn-outline{
+ background:transparent;
+ color:var(--silver);
+ border:1px solid #a995dd80;
+}
+
+.footer{
+ margin-top:35px;
+ font-size:9px;
+ letter-spacing:3px;
+ color:#697695;
+}
+
+.progress-wrap{
+ width:min(100%,440px);
+ height:3px;
+ background:#ffffff18;
+ margin:25px auto;
+}
+
+.progress{
+ height:100%;
+ width:0;
+ background:var(--lavender);
+ transition:.4s;
+}
+
+.question-number{
+ font-size:10px;
+ letter-spacing:3px;
+ color:var(--lavender);
+ margin-bottom:20px;
+}
+
+.question{
+ font-size:34px;
+ color:white;
+ margin-bottom:28px;
+}
+
+.answers{
+ display:grid;
+ gap:12px;
+ width:100%;
+}
+
+.answer{
+ padding:16px;
+ background:#ffffff08;
+ border:1px solid var(--line);
+ color:var(--silver);
+ font-size:13px;
+ text-align:left;
+ transition:.25s;
+}
+
+.answer:hover{
+ border-color:var(--lavender);
+ background:#a995dd18;
+}
+
+.answer.correct{
+ background:#a995dd30;
+ border-color:var(--lavender);
+}
+
+.answer.wrong{
+ background:#a9506830;
+ border-color:#d78a9b;
+}
+
+.feedback{
+ color:var(--lavender);
+ font-size:12px;
+ margin-top:20px;
+ min-height:20px;
+}
+
+.door-grid,.gift-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:12px;
+ margin-top:25px;
+}
+
+.door,.gift{
+ background:#ffffff08;
+ border:1px solid #a995dd55;
+ color:white;
+ transition:.3s;
+}
+
+.door{
+ padding:25px 5px;
+ font-size:35px;
+}
+
+.door span,.gift small{
+ display:block;
+ font-size:9px;
+ letter-spacing:2px;
+ margin-top:15px;
+ color:var(--lavender);
+}
+
+.door:hover,.gift:hover{
+ background:#a995dd25;
+ transform:translateY(-4px);
+}
+
+.gift{
+ padding:22px 5px;
+ font-size:37px;
+}
+
+.message{
+ font-family:"Cormorant Garamond",serif;
+ font-size:27px;
+ line-height:1.5;
+ color:#e1dafa;
+ margin:25px 0;
+}
+
+.letter{
+ text-align:left;
+ font-size:13px;
+ line-height:2;
+ color:#b7c0d9;
+}
+
+.letter p{margin-bottom:15px}
+
+.final-heart{
+ font-size:65px;
+ color:var(--lavender);
+ margin:25px;
+ animation:heartbeat 1.6s infinite;
+}
+
+@keyframes heartbeat{
+ 50%{transform:scale(1.18)}
+}
+
+.hidden{display:none!important}
+
+#effects{
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ z-index:10;
+ overflow:hidden;
+}
+
+@media(max-width:500px){
+ .question{font-size:28px}
+ .screen{padding:25px 17px}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+<div class="glow one"></div>
+<div class="glow two"></div>
+<div id="effects"></div>
+
+<main>
+
+<!-- ГЛАВНАЯ -->
+
+<section class="screen active" id="home">
+ <div class="eyebrow">Одна история · Один особенный человек</div>
+ <div class="moon">☾</div>
+ <h1>Ұлмира</h1>
+ <div class="line"></div>
+ <p class="subtitle">
+ Сегодня тебя ждёт маленькое путешествие.
+ Здесь спрятаны загадки, секреты
+ и кое-что особенное.
+ </p>
+ <button class="btn" onclick="show('intro')">
+ Открыть историю
+ </button>
+ <div class="footer">СЕКРЕТНАЯ ИСТОРИЯ · 2026</div>
+</section>
+
+<!-- ВСТУПЛЕНИЕ -->
+
+<section class="screen" id="intro">
+ <div class="card">
+  <div class="eyebrow">Первая глава</div>
+  <div class="moon">✦</div>
+  <h2>Звёзды приготовили сюрприз</h2>
+  <div class="line"></div>
+  <p class="subtitle">
+  Но сначала тебе предстоит открыть
+  три загадочные двери.
+  За каждой скрывается небольшое испытание.
+  </p>
+  <button class="btn" onclick="show('doors')">
+  Посмотреть двери
+  </button>
+ </div>
+</section>
+
+<!-- ДВЕРИ -->
+
+<section class="screen" id="doors">
+ <div class="card">
+  <div class="eyebrow">Три загадочные двери</div>
+  <h2>Какую выберешь?</h2>
+  <p class="subtitle">
+  У каждой двери своя история.
+  Выбери одну, чтобы продолжить.
+  </p>
+
+  <div class="door-grid">
+   <button class="door" onclick="openDoor(0)">
+    ☾<span>ДВЕРЬ I</span>
+   </button>
+   <button class="door" onclick="openDoor(1)">
+    ✧<span>ДВЕРЬ II</span>
+   </button>
+   <button class="door" onclick="openDoor(2)">
+    ♡<span>ДВЕРЬ III</span>
+   </button>
+  </div>
+
+  <div id="doorMessage" class="message hidden"></div>
+
+  <button id="doorNext" class="btn hidden" onclick="startQuiz()">
+   Начать квест
+  </button>
+ </div>
+</section>
+
+<!-- КВЕСТ -->
+
+<section class="screen" id="quiz">
+ <div class="eyebrow">Вторая глава · Испытание</div>
+
+ <div class="question-number" id="qNumber">
+ ВОПРОС 01 / 10
+ </div>
+
+ <div class="progress-wrap">
+  <div class="progress" id="progress"></div>
+ </div>
+
+ <div class="card">
+  <div class="moon">✧</div>
+  <h2 class="question" id="question"></h2>
+  <div class="answers" id="answers"></div>
+  <div class="feedback" id="feedback"></div>
+ </div>
+
+ <div class="footer">КАЖДЫЙ ОТВЕТ ПРИБЛИЖАЕТ ТЕБЯ К СЮРПРИЗУ</div>
+</section>
+
+<!-- ПОСЛЕ КВЕСТА -->
+
+<section class="screen" id="chapter3">
+ <div class="card">
+  <div class="eyebrow">Третья глава · Новая звезда</div>
+  <div class="moon">🌙</div>
+  <h2>Ты добралась!</h2>
+  <div class="line"></div>
+
+  <p class="message">
+  Иногда самые красивые вещи
+  спрятаны за маленькими приключениями.
+  </p>
+
+  <p class="subtitle">
+  Но самое интересное ещё впереди.
+  </p>
+
+  <button class="btn" onclick="show('secret')">
+  Найти секрет
+  </button>
+ </div>
+</section>
+
+<!-- ПОДАРОК -->
+
+<section class="screen" id="secret">
+ <div class="card">
+  <div class="eyebrow">Четвёртая глава · Секрет</div>
+  <h2>Выбери свой подарок</h2>
+
+  <p class="subtitle">
+  Три коробочки. В каждой спрятано
+  маленькое послание для тебя.
+  </p>
+
+  <div class="gift-grid">
+   <button class="gift" onclick="openGift(0)">
+    🎁<small>КОРОБОЧКА 1</small>
+   </button>
+   <button class="gift" onclick="openGift(1)">
+    🎁<small>КОРОБОЧКА 2</small>
+   </button>
+   <button class="gift" onclick="openGift(2)">
+    🎁<small>КОРОБОЧКА 3</small>
+   </button>
+  </div>
+
+  <div id="giftMessage" class="message hidden"></div>
+
+  <button id="giftNext" class="btn hidden" onclick="show('letter')">
+   Открыть письмо
+  </button>
+ </div>
+</section>
+
+<!-- ПИСЬМО -->
+
+<section class="screen" id="letter">
+ <div class="card">
+  <div class="eyebrow">Последнее послание</div>
+  <div class="moon">✉</div>
+  <h2>Для Ұлмиры</h2>
+  <div class="line"></div>
+
+  <div class="letter">
+   <p>Дорогая Ұлмира!</p>
+
+   <p>
+   Желаю, чтобы в твоей жизни было
+   как можно больше счастливых моментов,
+   искренних улыбок и людей,
+   рядом с которыми можно быть собой.
+   </p>
+
+   <p>
+   Пусть все твои мечты постепенно становятся
+   реальностью, а каждый новый день
+   открывает новые возможности.
+   </p>
+
+   <p>
+   Желаю тебе крепкого здоровья,
+   успехов во всём, вдохновения,
+   незабываемых путешествий
+   и множества приятных сюрпризов.
+   </p>
+
+   <p>
+   Никогда не забывай,
+   насколько ты ценна и особенна.
+   </p>
+
+   <p><strong>Пусть впереди будет много прекрасного! ♡</strong></p>
+  </div>
+
+  <button class="btn" onclick="show('final')">
+   Последняя страница
+  </button>
+ </div>
+</section>
+
+<!-- ФИНАЛ -->
+
+<section class="screen" id="final">
+ <div class="eyebrow">Твоя история продолжается</div>
+
+ <div class="final-heart">♡</div>
+
+ <h2>С днём рождения!</h2>
+ <h1 style="font-size:76px;margin-top:15px">Ұлмира</h1>
+
+ <div class="line"></div>
+
+ <p class="message">
+ Пусть твоя жизнь будет ярче звёзд!
+ </p>
+
+ <p class="subtitle">
+ Желаю счастья, исполнения желаний,
+ добрых людей рядом и множества
+ незабываемых моментов.
+ Пусть каждый год будет лучше предыдущего!
+ </p>
+
+ <div style="font-size:30px;margin:20px">✦ ☾ ✧ ♡ ✦</div>
+
+ <button class="btn" onclick="celebrate()">
+ Запустить праздник
+ </button>
+
+ <button class="btn btn-outline" onclick="restart()">
+ Пройти историю заново
+ </button>
+
+ <div class="footer">САМЫЕ ТЁПЛЫЕ ПОЖЕЛАНИЯ · ДЛЯ ҰЛМИРЫ</div>
+</section>
+
+</main>
+
+<script>
+
+// =================================
+// ПЕРЕХОДЫ МЕЖДУ СТРАНИЦАМИ
+// =================================
+
+function show(id){
+ const target=document.getElementById(id);
+ if(!target)return;
+
+ document.querySelectorAll('.screen').forEach(s=>{
+  s.classList.remove('active');
+ });
+
+ target.classList.add('active');
+ window.scrollTo(0,0);
+}
+
+// =================================
+// ДВЕРИ
+// =================================
+
+let doorOpened=false;
+
+const doorMessages=[
+ "☾ Ты выбрала путь мечтаний. Никогда не переставай мечтать!",
+ "✧ Ты выбрала путь звёзд. Пусть удача всегда будет рядом!",
+ "♡ Ты выбрала путь сердца. Пусть вокруг будет много добра!"
+];
+
+function openDoor(index){
+
+ if(doorOpened)return;
+
+ doorOpened=true;
+
+ document.getElementById('doorMessage').textContent=
+ doorMessages[index];
+
+ document.getElementById('doorMessage').classList.remove('hidden');
+
+ document.getElementById('doorNext').classList.remove('hidden');
+}
+
+// =================================
+// ВОПРОСЫ
+// =================================
+
+const questions=[
+
+{q:"Как выглядит идеальный вечер?",a:["Фильм и уютная атмосфера","Прогулка по городу","Встреча с друзьями","Неожиданное приключение"],correct:0},
+
+{q:"Что лучше всего поднимает настроение?",a:["Музыка","Вкусная еда","Общение","Всё вместе"],correct:3},
+
+{q:"Куда отправиться в путешествие?",a:["Париж","Италия","Япония","Мальдивы"],correct:0},
+
+{q:"Какой подарок самый запоминающийся?",a:["Письмо от сердца","Украшение","Путешествие","Неожиданный сюрприз"],correct:0},
+
+{q:"Какое время года самое красивое?",a:["Весна","Лето","Осень","Зима"],correct:2},
+
+{q:"Что важнее всего в дружбе?",a:["Честность","Поддержка","Доверие","Всё перечисленное"],correct:3},
+
+{q:"Какой напиток выбрать?",a:["Кофе","Чай","Какао","Лимонад"],correct:1},
+
+{q:"Какой вечер звучит интереснее?",a:["Под звёздами","На берегу моря","В красивом городе","Дома с фильмом"],correct:0},
+
+{q:"Что лучше?",a:["Спонтанное путешествие","Запланированный отдых","Новый опыт","Спокойный день"],correct:0},
+
+{q:"Какой десерт выбрать?",a:["Тирамису","Чизкейк","Мороженое","Шоколадный торт"],correct:0},
+
+{q:"Что делает человека особенным?",a:["Доброта","Искренность","Уникальность","Всё вместе"],correct:3},
+
+{q:"Какой цвет создаёт сказочную атмосферу?",a:["Лавандовый","Синий","Серебряный","Белый"],correct:0},
+
+{q:"Какой подарок приятнее получить?",a:["Цветы","Книгу","Сюрприз","Письмо"],correct:2},
+
+{q:"Что важнее в жизни?",a:["Семья","Дружба","Мечты","Всё это"],correct:3},
+
+{q:"Какое место выбрать для отдыха?",a:["Горы","Море","Лес","Красивый город"],correct:1},
+
+{q:"Что лучше сохранить навсегда?",a:["Воспоминания","Фотографии","Письма","Все счастливые моменты"],correct:3},
+
+{q:"Что делает день особенным?",a:["Добрая новость","Неожиданный подарок","Встреча с близкими","Всё вместе"],correct:3},
+
+{q:"Какой подарок можно назвать идеальным?",a:["Сделанный с душой","Дорогой","Неожиданный","Практичный"],correct:0},
+
+{q:"Что никогда не должно заканчиваться?",a:["Мечты","Улыбки","Надежда","Всё перечисленное"],correct:3},
+
+{q:"Чего заслуживает Ұлмира?",a:["Счастья","Успеха","Любви и добра","Всего самого прекрасного"],correct:3}
+
+];
+
+let selected=[];
+let current=0;
+let score=0;
+let locked=false;
+
+function startQuiz(){
+
+ selected=[...questions]
+  .sort(()=>Math.random()-.5)
+  .slice(0,10);
+
+ current=0;
+ score=0;
+
+ show('quiz');
+ renderQuestion();
+}
+
+function renderQuestion(){
+
+ locked=false;
+
+ const item=selected[current];
+
+ document.getElementById('qNumber').textContent=
+ `ВОПРОС ${current+1} / 10`;
+
+ document.getElementById('progress').style.width=
+ `${current*10}%`;
+
+ document.getElementById('question').textContent=item.q;
+
+ document.getElementById('feedback').textContent='';
+
+ const box=document.getElementById('answers');
+ box.innerHTML='';
+
+ item.a.forEach((answer,index)=>{
+
+  const button=document.createElement('button');
+
+  button.className='answer';
+  button.textContent=answer;
+
+  button.onclick=()=>answerQuestion(index,button);
+
+  box.appendChild(button);
+ });
+}
+
+function answerQuestion(index,button){
+
+ if(locked)return;
+
+ const item=selected[current];
+
+ if(index===item.correct){
+
+  locked=true;
+  score++;
+
+  button.classList.add('correct');
+
+  document.getElementById('feedback').textContent=
+  '✦ Отличный выбор!';
+
+  setTimeout(nextQuestion,800);
+
+ }else{
+
+  button.classList.add('wrong');
+
+  document.getElementById('feedback').textContent=
+  'Не совсем! Попробуй ещё раз ♡';
+
+  setTimeout(()=>{
+   button.classList.remove('wrong');
+   document.getElementById('feedback').textContent='';
+  },900);
+ }
+}
+
+function nextQuestion(){
+
+ current++;
+
+ if(current>=10){
+
+  document.getElementById('progress').style.width='100%';
+  show('chapter3');
+
+ }else{
+
+  renderQuestion();
+ }
+}
+
+// =================================
+// ПОДАРКИ
+// =================================
+
+let giftOpened=false;
+
+const giftMessages=[
+ "Ты заслуживаешь бесконечного счастья. Пусть каждый день приносит радость! ♡",
+ "Пусть твои самые заветные мечты однажды станут реальностью. ✧",
+ "Помни: впереди тебя ждёт ещё столько прекрасного. Никогда не переставай верить в себя! ☾"
+];
+
+function openGift(index){
+
+ if(giftOpened)return;
+
+ giftOpened=true;
+
+ document.getElementById('giftMessage').textContent=
+ giftMessages[index];
+
+ document.getElementById('giftMessage').classList.remove('hidden');
+
+ document.getElementById('giftNext').classList.remove('hidden');
+}
+
+// =================================
+// ЗВЁЗДНОЕ НЕБО
+// =================================
+
+const canvas=document.getElementById('stars');
+const ctx=canvas.getContext('2d');
+
+let starList=[];
+
+function resize(){
+
+ const ratio=window.devicePixelRatio||1;
+
+ canvas.width=window.innerWidth*ratio;
+ canvas.height=window.innerHeight*ratio;
+
+ canvas.style.width=window.innerWidth+'px';
+ canvas.style.height=window.innerHeight+'px';
+
+ ctx.setTransform(ratio,0,0,ratio,0,0);
+
+ starList=Array.from({length:110},()=>({
+  x:Math.random()*window.innerWidth,
+  y:Math.random()*window.innerHeight,
+  size:Math.random()*1.8+.3,
+  alpha:Math.random(),
+  speed:Math.random()*.008+.002
+ }));
+}
+
+function drawStars(){
+
+ ctx.clearRect(0,0,window.innerWidth,window.innerHeight);
+
+ starList.forEach(s=>{
+
+  s.alpha+=s.speed;
+
+  if(s.alpha>1||s.alpha<.15)s.speed*=-1;
+
+  ctx.beginPath();
+  ctx.arc(s.x,s.y,s.size,0,Math.PI*2);
+  ctx.fillStyle=`rgba(220,225,255,${s.alpha})`;
+  ctx.fill();
+
+ });
+
+ requestAnimationFrame(drawStars);
+}
+
+window.addEventListener('resize',resize);
+resize();
+drawStars();
+
+// =================================
+// ПРАЗДНИЧНАЯ АНИМАЦИЯ
+// =================================
+
+function celebrate(){
+
+ const effects=document.getElementById('effects');
+ const colors=['#b9a9e9','#dce5f5','#ffffff','#8299cf','#e4c8ef'];
+
+ for(let i=0;i<45;i++){
+
+  const particle=document.createElement('span');
+
+  particle.textContent=['✦','♡','✧','❋'][i%4];
+
+  particle.style.position='absolute';
+  particle.style.left=Math.random()*100+'%';
+  particle.style.top=Math.random()*100+'%';
+  particle.style.color=colors[Math.floor(Math.random()*colors.length)];
+  particle.style.fontSize=(15+Math.random()*25)+'px';
+  particle.style.animation='fall 2.5s ease forwards';
+
+  effects.appendChild(particle);
+
+  setTimeout(()=>particle.remove(),2600);
+ }
+}
+
+const animationStyle=document.createElement('style');
+
+animationStyle.textContent=`
+@keyframes fall{
+ 0%{opacity:0;transform:translateY(-30px) rotate(0deg)}
+ 20%{opacity:1}
+ 100%{opacity:0;transform:translateY(180px) rotate(180deg)}
+}`;
+
+document.head.appendChild(animationStyle);
+
+// =================================
+// ПОЛНЫЙ ПЕРЕЗАПУСК
+// =================================
+
+function restart(){
+
+ doorOpened=false;
+ giftOpened=false;
+ current=0;
+ score=0;
+ locked=false;
+
+ document.getElementById('doorMessage').classList.add('hidden');
+ document.getElementById('doorNext').classList.add('hidden');
+
+ document.getElementById('giftMessage').classList.add('hidden');
+ document.getElementById('giftNext').classList.add('hidden');
+
+ document.getElementById('progress').style.width='0%';
+
+ show('home');
+}
+
+</script>
+
+</body>
+</html>
